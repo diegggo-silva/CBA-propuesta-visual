@@ -1,0 +1,30 @@
+{
+  "name": "Comentario Bíblico Adventista",
+  "short_name": "CBA",
+  "description": "Una experiencia simple para estudiar la Biblia y el comentario bíblico adventista.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F9FA",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    {
+      "src": "assets/logos/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

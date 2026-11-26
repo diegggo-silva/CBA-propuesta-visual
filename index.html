@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
+  <meta name="description" content="Maqueta visual del Comentario Bíblico Adventista: una experiencia simple para estudiar la Biblia.">
+  <title>Comentario Bíblico Adventista</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logos/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CBA">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cba.theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor && savedTheme === 'dark') {
+          themeColor.setAttribute('content', '#0B1220');
+        }
+        var statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (statusBar) {
+          statusBar.setAttribute('content', savedTheme === 'dark' ? 'black-translucent' : 'default');
+        }
+      }
+    } catch (error) {
+      /* Si localStorage está bloqueado, se usa el tema claro. */
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.5 12 3l9 7.5"/>
+      <path d="M5 9.5V21h14V9.5"/>
+      <path d="M9.5 21v-6h5v6"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v13c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-13c-3.5 0-5.5.5-7 2Z"/>
+      <path d="M12 6.5v13"/>
+    </symbol>
+    <symbol id="i-themes" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+      <path d="m3 12 9 5 9-5"/>
+      <path d="m3 16 9 5 9-5"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+      <circle cx="9" cy="6" r="2"/>
+      <circle cx="15" cy="12" r="2"/>
+      <circle cx="9" cy="18" r="2"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m9 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5"/>
+      <path d="m11 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7"/>
+      <path d="M3 4v5h5"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5"/>
+      <path d="M12 8h.01"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="rail" aria-label="Barra lateral">
+      <a class="rail-brand" href="#inicio">
+        <img class="rail-logo logo--light" src="assets/logos/cba-logo-blue.png" alt="Logo de la Iglesia Adventista del Séptimo Día" width="96" height="96">
+        <img class="rail-logo logo--dark" src="assets/logos/cba-logo-light.png" alt="Logo de la Iglesia Adventista del Séptimo Día" width="96" height="96">
+        <span class="rail-title">Comentario Bíblico Adventista</span>
+        <span class="rail-subtitle">Estudio versículo por versículo</span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Navegación principal">
+        <a class="rail-link" href="#inicio" data-nav="inicio">
+          <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="rail-link" href="#libros" data-nav="libros">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          <span>Libros</span>
+        </a>
+        <a class="rail-link" href="#temas" data-nav="temas">
+          <svg class="icon" aria-hidden="true"><use href="#i-themes"></use></svg>
+          <span>Temas</span>
+        </a>
+        <a class="rail-link" href="#ajustes" data-nav="ajustes">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+          <span>Ajustes</span>
+        </a>
+      </nav>
+
+      <div class="rail-footer">
+        <span class="badge-soft">Maqueta visual</span>
+        <span>v1.0 · 2026</span>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <main id="contenido" class="main" tabindex="-1">
+        <section class="view" data-view="inicio" id="view-inicio">
+          <header class="hero">
+            <img class="hero-logo logo--light" src="assets/logos/cba-logo-blue.png" alt="Logo de la Iglesia Adventista del Séptimo Día" width="112" height="112">
+            <img class="hero-logo logo--dark" src="assets/logos/cba-logo-light.png" alt="Logo de la Iglesia Adventista del Séptimo Día" width="112" height="112">
+            <p class="hero-title">Comentario Bíblico Adventista</p>
+            <span class="hero-rule" aria-hidden="true"></span>
+          </header>
+
+          <div class="content home">
+            <div class="home-heading">
+              <h1 class="page-title" id="home-title" tabindex="-1">¿Qué quieres estudiar hoy?</h1>
+              <p class="page-subtitle">Retoma tu estudio o explora un libro.</p>
+            </div>
+
+            <section class="section" aria-labelledby="continue-title">
+              <div class="section-head">
+                <h2 id="continue-title" class="section-title">Continuar estudio</h2>
+                <a class="text-link" href="#libros">
+                  Ver todo
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </a>
+              </div>
+              <div id="continue-slot">
+                <a class="continue-card" href="#leer/juan/3/16">
+                  <span class="continue-icon" aria-hidden="true">
+                    <svg class="icon"><use href="#i-book"></use></svg>
+                  </span>
+                  <span class="continue-text">
+                    <span class="continue-ref">Juan 3:16</span>
+                    <span class="continue-snippet">El amor de Dios en una sola frase.</span>
+                  </span>
+                  <svg class="icon continue-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </a>
+              </div>
+            </section>
+
+            <a class="explore-link" href="#libros">
+              <span>Explorar los 66 libros</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="view" data-view="libros" id="view-libros" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Biblioteca</p>
+              <h1 class="page-title" id="libros-title" tabindex="-1">Libros</h1>
+              <p class="page-subtitle">Elige un libro y un capítulo para comenzar.</p>
+            </div>
+          </header>
+
+          <div class="content">
+            <div class="segmented" role="group" aria-label="Testamento">
+              <button type="button" class="segmented-btn is-active" data-testament="AT" aria-pressed="true">Antiguo Testamento</button>
+              <button type="button" class="segmented-btn" data-testament="NT" aria-pressed="false">Nuevo Testamento</button>
+            </div>
+            <div id="books-list" class="list list--books" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="libro" id="view-libro" hidden>
+          <header class="page-header page-header--with-back">
+            <a class="icon-btn" href="#libros" aria-label="Volver a libros">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </a>
+            <div>
+              <p class="eyebrow">Libro</p>
+              <h1 class="page-title" id="book-title" tabindex="-1">Libro</h1>
+              <p class="page-subtitle" id="book-subtitle"></p>
+            </div>
+          </header>
+
+          <div class="content">
+            <div id="chapters-grid" class="chapter-grid" role="group" aria-label="Capítulos"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="capitulo" id="view-capitulo" hidden>
+          <header class="page-header page-header--with-back">
+            <a class="icon-btn" id="chapter-back" href="#libros" aria-label="Volver al libro">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </a>
+            <div>
+              <p class="eyebrow" id="chapter-eyebrow">Génesis · Capítulo 1</p>
+              <h1 class="page-title" id="chapter-title" tabindex="-1">Versículos</h1>
+              <p class="page-subtitle" id="chapter-subtitle">31 versículos · Elige uno para leer su comentario.</p>
+              <a class="chapter-commentary-link" id="chapter-commentary" href="#leer/genesis/1">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"></use></svg>
+                Comentario del capítulo
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </a>
+            </div>
+          </header>
+
+          <div class="content">
+            <div id="verses-list" class="list verse-list" role="group" aria-label="Versículos"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="lector" id="view-lector" hidden>
+          <header class="page-header page-header--with-back">
+            <a class="icon-btn" id="reader-back" href="#libros" aria-label="Volver al capítulo">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </a>
+            <div>
+              <p class="eyebrow">Comentario</p>
+              <h1 class="page-title" id="reader-reference" tabindex="-1">Juan 3:16</h1>
+              <p class="page-subtitle" id="reader-title">El amor que se entrega</p>
+            </div>
+          </header>
+
+          <div class="content reader">
+            <div class="sample-badge">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-info"></use></svg>
+              Contenido de ejemplo para la maqueta
+            </div>
+            <div id="reader-body" class="reader-body"></div>
+            <div id="reader-verses" class="chip-row" role="group" aria-label="Versículos del comentario"></div>
+            <nav class="reader-nav" aria-label="Navegación entre capítulos">
+              <a class="reader-nav-link" id="reader-prev" href="#">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                <span>Anterior</span>
+              </a>
+              <a class="reader-nav-link reader-nav-link--next" id="reader-next" href="#">
+                <span>Siguiente</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </nav>
+          </div>
+        </section>
+
+        <section class="view" data-view="temas" id="view-temas" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Índice temático</p>
+              <h1 class="page-title" id="temas-title" tabindex="-1">Temas</h1>
+              <p class="page-subtitle">Encuentra referencias por tema.</p>
+            </div>
+          </header>
+
+          <div class="content">
+            <div id="themes-list" class="list list--themes"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="tema" id="view-tema" hidden>
+          <header class="page-header page-header--with-back">
+            <a class="icon-btn" href="#temas" aria-label="Volver a temas">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </a>
+            <div>
+              <p class="eyebrow">Tema</p>
+              <h1 class="page-title" id="theme-title" tabindex="-1">Tema</h1>
+              <p class="page-subtitle" id="theme-subtitle"></p>
+            </div>
+          </header>
+
+          <div class="content">
+            <div id="theme-refs" class="list"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="ajustes" id="view-ajustes" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Preferencias</p>
+              <h1 class="page-title" id="ajustes-title" tabindex="-1">Ajustes</h1>
+              <p class="page-subtitle">Adapta la lectura a tu ritmo.</p>
+            </div>
+          </header>
+
+          <div class="content settings">
+            <section class="settings-card" aria-labelledby="text-size-title">
+              <div class="settings-row">
+                <div>
+                  <h2 class="settings-title" id="text-size-title">Tamaño de texto</h2>
+                  <p class="settings-desc">Ajusta el tamaño de la lectura.</p>
+                </div>
+                <div class="text-stepper" role="group" aria-label="Tamaño de texto">
+                  <button class="stepper-btn" type="button" data-action="text-minus" aria-label="A−, reducir tamaño de texto">A−</button>
+                  <button class="stepper-value" type="button" data-action="text-reset" aria-label="100%, restablecer tamaño de texto"><span id="text-scale-label">100%</span></button>
+                  <button class="stepper-btn" type="button" data-action="text-plus" aria-label="A+, aumentar tamaño de texto">A+</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-card" aria-labelledby="theme-title-label">
+              <div class="settings-row settings-row--stack">
+                <div>
+                  <h2 class="settings-title" id="theme-title-label">Apariencia</h2>
+                  <p class="settings-desc">Elige el tema de la interfaz.</p>
+                </div>
+                <div class="segmented segmented--compact" role="group" aria-label="Tema de la interfaz">
+                  <button class="segmented-btn is-active" type="button" data-theme-option="light" aria-pressed="true">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    Claro
+                  </button>
+                  <button class="segmented-btn" type="button" data-theme-option="dark" aria-pressed="false">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-moon"></use></svg>
+                    Oscuro
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-card about-card" aria-labelledby="about-title">
+              <div class="about-logo-wrap">
+                <img class="about-logo logo--light" src="assets/logos/cba-logo-color.png" alt="Logo oficial de la Iglesia Adventista del Séptimo Día" width="88" height="80" loading="lazy" decoding="async">
+                <img class="about-logo logo--dark" src="assets/logos/cba-logo-light.png" alt="Logo oficial de la Iglesia Adventista del Séptimo Día" width="88" height="80" loading="lazy" decoding="async">
+              </div>
+              <div>
+                <h2 class="settings-title" id="about-title">Comentario Bíblico Adventista</h2>
+                <p class="settings-desc">Maqueta visual · versión 1.0.0</p>
+                <p class="settings-desc">Diseñada para acompañar el estudio de la Biblia en Android, iOS y escritorio.</p>
+              </div>
+            </section>
+
+            <button class="btn btn--ghost" type="button" data-action="reset">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-reset"></use></svg>
+              Restablecer preferencias
+            </button>
+
+            <p class="fine-print">Los textos bíblicos y comentarios de esta maqueta son de ejemplo. No sustituyen el contenido oficial.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Navegación principal">
+    <a class="tab" href="#inicio" data-nav="inicio">
+      <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span>
+      <span class="tab-label">Inicio</span>
+    </a>
+    <a class="tab" href="#libros" data-nav="libros">
+      <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+      <span class="tab-label">Libros</span>
+    </a>
+    <a class="tab" href="#temas" data-nav="temas">
+      <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-themes"></use></svg></span>
+      <span class="tab-label">Temas</span>
+    </a>
+    <a class="tab" href="#ajustes" data-nav="ajustes">
+      <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></span>
+      <span class="tab-label">Ajustes</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/verse-counts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
