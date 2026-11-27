@@ -45,6 +45,14 @@
       <path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v13c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-13c-3.5 0-5.5.5-7 2Z"/>
       <path d="M12 6.5v13"/>
     </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+    </symbol>
+    <symbol id="i-note" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6V3Z"/>
+      <path d="M14 3v4h4"/>
+      <path d="M9 12h6M9 16h6"/>
+    </symbol>
     <symbol id="i-themes" viewBox="0 0 24 24">
       <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
       <path d="m3 12 9 5 9-5"/>
@@ -247,13 +255,21 @@
             </div>
             <div id="reader-body" class="reader-body"></div>
             <div id="reader-verses" class="chip-row" role="group" aria-label="Versículos del comentario"></div>
-            <nav class="reader-nav" aria-label="Navegación entre capítulos">
-              <a class="reader-nav-link" id="reader-prev" href="#">
+            <nav class="reader-actions" aria-label="Navegación entre versículos y notas">
+              <a class="reader-btn reader-btn--secondary" id="reader-prev" href="#">
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-                <span>Anterior</span>
+                <span>Ant.</span>
               </a>
-              <a class="reader-nav-link reader-nav-link--next" id="reader-next" href="#">
-                <span>Siguiente</span>
+              <button class="reader-btn reader-btn--action" type="button" id="reader-egw" data-action="open-notes" data-notes-type="egw">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"></use></svg>
+                <span>EGW</span>
+              </button>
+              <button class="reader-btn reader-btn--action" type="button" id="reader-notes" data-action="open-notes" data-notes-type="extra">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-note"></use></svg>
+                <span>Notas</span>
+              </button>
+              <a class="reader-btn reader-btn--secondary" id="reader-next" href="#">
+                <span>Sig.</span>
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
               </a>
             </nav>

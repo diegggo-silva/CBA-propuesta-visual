@@ -19,7 +19,8 @@ La maqueta no necesita instalación, build ni dependencias.
 - **Libros:** 66 libros agrupados por Antiguo y Nuevo Testamento, con capítulos navegables.
 - **Capítulos y versículos:** los 1189 capítulos muestran todos sus versículos, uno por uno, en una lista; cada versículo abre su comentario.
 - **Temas:** 10 temas con 30 referencias de ejemplo.
-- **Lector:** comentario de ejemplo, navegación entre capítulos y selector de versículos; el botón Atrás vuelve a la lista de versículos del capítulo.
+- **Lector:** comentario de ejemplo, navegación entre versículos —incluido el salto al capítulo anterior o siguiente— y selector de versículos; el botón Atrás vuelve a la lista de versículos del capítulo.
+- **Notas:** botones EGW y Notas con aviso de maqueta y atributos `data-*` preparados para un futuro panel por cita.
 - **Ajustes:** tamaño de texto, tema claro/oscuro y sección “Acerca de”.
 - **Modo oscuro completo:** el hero, la barra lateral y el logo cambian a una variante clara con buen contraste.
 - **Navegación:** 4 pestañas en móvil (`Inicio`, `Libros`, `Temas`, `Ajustes`) y barra lateral en escritorio.
@@ -30,6 +31,8 @@ La maqueta no necesita instalación, build ni dependencias.
 ### Jerarquía de estudio
 
 La navegación respeta la secuencia **libro → capítulo → versículo**, como en la app original. Al elegir un capítulo se abre una pantalla titulada “Versículos” con una fila por versículo; cada fila conduce al comentario de ese versículo. El enlace “Comentario del capítulo” abre la introducción general del capítulo, sin sustituir la lista de versículos.
+
+Dentro del comentario, **Ant.** y **Sig.** avanzan al versículo anterior o siguiente. Si se llega al final de un capítulo, el salto continúa en el primer versículo del capítulo siguiente, y viceversa. En el comentario general del capítulo ambas flechas quedan deshabilitadas.
 
 ### Logo
 
@@ -103,6 +106,7 @@ En modo oscuro: logo claro sobre superficie `#111827` `16.96:1`; título sobre s
     ├── mobile-capitulo.png
     ├── mobile-capitulo-oscuro.png
     ├── mobile-lector.png
+    ├── mobile-lector-acciones.png
     ├── mobile-temas.png
     ├── mobile-ajustes.png
     ├── mobile-ajustes-oscuro.png
@@ -110,7 +114,8 @@ En modo oscuro: logo claro sobre superficie `#111827` `16.96:1`; título sobre s
     ├── desktop-inicio-oscuro.png
     ├── desktop-libros.png
     ├── desktop-capitulo.png
-    └── desktop-lector.png
+    ├── desktop-lector.png
+    └── desktop-lector-acciones.png
 ```
 
 ## Rutas de la maqueta

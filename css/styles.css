@@ -12,6 +12,7 @@
   --primary-soft: #E8EDF9;
   --accent: #D4AF37;
   --accent-soft: #F7EFD2;
+  --accent-ink: #6B4E00;
 
   /* Superficies */
   --bg: #F8F9FA;
@@ -47,6 +48,7 @@
   --primary-soft: #1E293B;
   --accent: #E5C558;
   --accent-soft: #3A2F12;
+  --accent-ink: #E5C558;
 
   --bg: #0B1220;
   --surface: #111827;
@@ -668,14 +670,10 @@ a {
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: #6B4E00;
+  color: var(--accent-ink);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
-}
-
-[data-theme="dark"] .sample-badge {
-  color: var(--accent);
 }
 
 .reader-body {
@@ -740,38 +738,75 @@ a {
   color: var(--primary);
 }
 
-.reader-nav {
+.reader-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
-.reader-nav-link {
-  display: flex;
+.reader-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   color: var(--text);
   font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
 }
 
-.reader-nav-link--next {
-  justify-content: flex-end;
-  text-align: right;
+.reader-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
-.reader-nav-link.is-disabled {
+.reader-btn--action {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.reader-btn--action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.reader-btn.is-disabled,
+.reader-btn:disabled {
   opacity: 0.4;
+  cursor: not-allowed;
   pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .reader-actions {
+    gap: 6px;
+  }
+
+  .reader-btn {
+    gap: 0;
+    padding: 0 4px;
+    font-size: 0.75rem;
+  }
+
+  .reader-btn .icon {
+    display: none;
+  }
 }
 
 /* =========================================================

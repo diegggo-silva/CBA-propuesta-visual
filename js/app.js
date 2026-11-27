@@ -673,23 +673,66 @@
      Render: Lector
      ------------------------------------------------------- */
 
-  function setReaderNav(link, chapter, book, label) {
+  function disableVerseNav(link, direction) {
     if (!link) return;
     const text = link.querySelector('span');
+    const label = direction === 'prev' ? 'Ant.' : 'Sig.';
 
-    if (chapter >= 1 && chapter <= book.chapters) {
-      link.href = `#leer/${book.slug}/${chapter}`;
-      link.classList.remove('is-disabled');
-      link.removeAttribute('aria-disabled');
-      link.setAttribute('aria-label', `${label}: ${book.name} ${chapter}`);
-      if (text) text.textContent = `${book.name} ${chapter}`;
-    } else {
-      link.removeAttribute('href');
-      link.classList.add('is-disabled');
-      link.setAttribute('aria-disabled', 'true');
-      link.removeAttribute('aria-label');
-      if (text) text.textContent = label;
+    link.removeAttribute('href');
+    link.classList.add('is-disabled');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute(
+      'aria-label',
+      `${label}, no hay versículo ${direction === 'prev' ? 'anterior' : 'siguiente'}`,
+    );
+    if (text) text.textContent = label;
+  }
+
+  function setVerseNav(link, book, chapter, verse, direction) {
+    if (!link) return;
+    const text = link.querySelector('span');
+    if (!text) return;
+
+    const maxVerses = verseCountFor(book, chapter);
+    let targetChapter = chapter;
+    let targetVerse = verse;
+
+    if (direction === 'prev') {
+      if (verse > 1) {
+        targetVerse = verse - 1;
+      } else if (chapter > 1) {
+        targetChapter = chapter - 1;
+        targetVerse = verseCountFor(book, targetChapter);
+      } else {
+        disableVerseNav(link, direction);
+        return;
+      }
+    } else if (direction === 'next') {
+      if (verse < maxVerses) {
+        targetVerse = verse + 1;
+      } else if (chapter < book.chapters) {
+        targetChapter = chapter + 1;
+        targetVerse = 1;
+      } else {
+        disableVerseNav(link, direction);
+        return;
+      }
     }
+
+    if (!Number.isInteger(targetVerse) || targetVerse < 1) {
+      disableVerseNav(link, direction);
+      return;
+    }
+
+    const label = direction === 'prev' ? 'Ant.' : 'Sig.';
+    link.href = `#leer/${book.slug}/${targetChapter}/${targetVerse}`;
+    link.classList.remove('is-disabled');
+    link.removeAttribute('aria-disabled');
+    link.setAttribute(
+      'aria-label',
+      `${label} · ${book.name} ${targetChapter}:${targetVerse}`,
+    );
+    text.textContent = label;
   }
 
   function renderReader(book, chapter, verse) {
@@ -698,6 +741,11 @@
     const body = $('#reader-body');
     const chips = $('#reader-verses');
     const back = $('#reader-back');
+    const btnPrev = $('#reader-prev');
+    const btnNext = $('#reader-next');
+    const btnEgw = $('#reader-egw');
+    const btnNotes = $('#reader-notes');
+
     if (!reference || !title || !body || !chips || !back) return;
 
     const commentary = getCommentary(book, chapter, verse);
@@ -720,6 +768,7 @@
       <blockquote>${commentary.quote}</blockquote>
     `;
 
+    // Configurar chips (si los hay)
     const verseSections = commentary.sections.filter((section) => section.verse);
     if (verseSections.length > 0) {
       chips.hidden = false;
@@ -737,8 +786,31 @@
       chips.innerHTML = '';
     }
 
-    setReaderNav($('#reader-prev'), chapter - 1, book, 'Anterior');
-    setReaderNav($('#reader-next'), chapter + 1, book, 'Siguiente');
+    // Navegación por versículos
+    if (verse) {
+      setVerseNav(btnPrev, book, chapter, verse, 'prev');
+      setVerseNav(btnNext, book, chapter, verse, 'next');
+    } else {
+      disableVerseNav(btnPrev, 'prev');
+      disableVerseNav(btnNext, 'next');
+    }
+
+    // Botones preparados para un futuro panel de notas por cita.
+    const referenceLabel = `${book.name} ${chapter}${verse ? `:${verse}` : ''}`;
+    if (btnEgw) {
+      btnEgw.dataset.reference = referenceLabel;
+      btnEgw.setAttribute(
+        'aria-label',
+        `EGW, notas de Elena G. de White para ${referenceLabel}`,
+      );
+    }
+    if (btnNotes) {
+      btnNotes.dataset.reference = referenceLabel;
+      btnNotes.setAttribute(
+        'aria-label',
+        `Notas adicionales para ${referenceLabel}`,
+      );
+    }
 
     state.lastRead = {
       slug: book.slug,
@@ -947,7 +1019,7 @@
      Eventos
      ------------------------------------------------------- */
 
-  function handleAction(action) {
+  function handleAction(action, source) {
     switch (action) {
       case 'text-minus':
         applyTextScale(state.textScale - 0.05);
@@ -963,6 +1035,19 @@
         applyTextScale(1);
         showToast('Preferencias restablecidas.');
         break;
+      case 'open-notes': {
+        const type = source ? source.dataset.notesType : '';
+        const reference =
+          source && source.dataset.reference
+            ? source.dataset.reference
+            : 'esta referencia';
+        showToast(
+          type === 'egw'
+            ? `Notas de Elena G. de White para ${reference} (maqueta)`
+            : `Notas adicionales para ${reference} (maqueta)`,
+        );
+        break;
+      }
       default:
         break;
     }
@@ -987,7 +1072,7 @@
 
     const actionButton = target.closest('[data-action]');
     if (actionButton) {
-      handleAction(actionButton.dataset.action);
+      handleAction(actionButton.dataset.action, actionButton);
     }
   }
 
